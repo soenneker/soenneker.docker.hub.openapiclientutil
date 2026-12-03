@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Docker.Hub.HttpClients" Version="11.0.123" />
+        <PackageReference Include="Soenneker.Docker.Hub.HttpClients" Version="11.0.124" />
         <PackageReference Include="Soenneker.Docker.Hub.OpenApiClient" Version="11.0.53" />
     </ItemGroup>
 </Project>
