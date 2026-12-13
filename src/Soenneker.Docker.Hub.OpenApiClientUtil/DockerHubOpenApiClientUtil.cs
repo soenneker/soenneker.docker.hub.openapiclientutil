@@ -20,9 +20,10 @@ public sealed class DockerHubOpenApiClientUtil : IDockerHubOpenApiClientUtil
 
     public DockerHubOpenApiClientUtil(IDockerHubOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<DockerHubOpenApiClient>(async token =>
+        _client = new AsyncSingleton<DockerHubOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IDockerHubOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
