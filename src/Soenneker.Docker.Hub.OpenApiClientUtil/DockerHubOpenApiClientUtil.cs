@@ -16,6 +16,7 @@ namespace Soenneker.Docker.Hub.OpenApiClientUtil;
 /// <inheritdoc cref="IDockerHubOpenApiClientUtil" />
 public sealed class DockerHubOpenApiClientUtil : IDockerHubOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<DockerHubOpenApiClient> _client;
 
     public DockerHubOpenApiClientUtil(IDockerHubOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class DockerHubOpenApiClientUtil : IDockerHubOpenApiClientUtil
             var clientProvider = (IDockerHubOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new DockerHubOpenApiClient(requestAdapter);
         });
